@@ -7,6 +7,7 @@ import '../core/theme/app_theme.dart';
 import '../models/passenger_models.dart';
 import '../services/osm_service.dart';
 import '../state/passenger_controller.dart';
+import '../widgets/vehicle_art.dart';
 import 'place_search_screen.dart';
 
 class PassengerHomeScreen extends StatefulWidget {
@@ -417,33 +418,38 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
         for (final cap in ctrl.freeCaptains)
           Marker(
             point: cap.location,
-            width: 34,
-            height: 34,
+            width: 40,
+            height: 40,
             child: Container(
+              padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: AppTheme.primaryYellow,
+                color: Colors.white,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppTheme.charcoal, width: 1.5),
+                border: Border.all(color: AppTheme.primaryYellow, width: 2),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x40000000), blurRadius: 8, offset: Offset(0, 3)),
+                ],
               ),
-              child: Icon(cap.category.icon, size: 18, color: AppTheme.charcoal),
+              child: VehicleArt3D(category: cap.category, width: 26, height: 20),
             ),
           ),
       if (activeRide?.assignedCaptain != null)
         Marker(
           point: activeRide!.assignedCaptain!.location,
-          width: 48,
-          height: 48,
+          width: 52,
+          height: 52,
           child: Container(
+            padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
-              color: AppTheme.ecoGreen,
+              color: Colors.white,
               shape: BoxShape.circle,
-              border: Border.all(color: AppTheme.primaryYellow, width: 2.5),
+              border: Border.all(color: AppTheme.ecoGreen, width: 3),
               boxShadow: const [
-                BoxShadow(color: Color(0x55000000), blurRadius: 8),
+                BoxShadow(color: Color(0x55000000), blurRadius: 10, offset: Offset(0, 4)),
               ],
             ),
-            child:
-                Icon(activeRide.category.icon, color: Colors.white, size: 24),
+            child: VehicleArt3D(
+                category: activeRide.category, width: 34, height: 26),
           ),
         ),
     ];
@@ -919,23 +925,32 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
           ],
 
           const SizedBox(height: 16),
-          // Live Free Captains Counter Banner
+          // Live Free Captains Counter Banner (3D vehicle podium + SOS)
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: ctrl.isDark ? AppTheme.darkCard : Colors.white,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: ctrl.isDark
                     ? AppTheme.primaryYellow.withAlpha(80)
-                    : const Color(0xFFE5E7EB),
+                    : const Color(0xFFE2E8F0),
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha(ctrl.isDark ? 45 : 10),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: Row(
               children: [
-                const CircleAvatar(
-                  backgroundColor: Color(0xFFDCFCE7),
-                  child: Icon(Icons.electric_rickshaw, color: AppTheme.ecoGreen),
+                const VehicleArt3D(
+                  category: VehicleCategory.eRickshaw,
+                  width: 46,
+                  height: 32,
+                  podium: true,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -1150,34 +1165,47 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
               for (final cat in VehicleCategory.values)
                 GestureDetector(
                   onTap: () => ctrl.selectCategory(cat),
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(vertical: 4),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    margin: const EdgeInsets.symmetric(vertical: 5),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
                       color: ctrl.selectedCategory == cat
-                          ? AppTheme.primaryYellow.withAlpha(45)
+                          ? (ctrl.isDark
+                              ? AppTheme.primaryYellow.withAlpha(32)
+                              : const Color(0xFFFFFBEB))
                           : (ctrl.isDark
                               ? AppTheme.darkCard
-                              : const Color(0xFFF9FAFB)),
-                      borderRadius: BorderRadius.circular(14),
+                              : Colors.white),
+                      borderRadius: BorderRadius.circular(18),
                       border: Border.all(
                         color: ctrl.selectedCategory == cat
-                            ? AppTheme.primaryYellowDark
+                            ? AppTheme.primaryYellow
                             : (ctrl.isDark
                                 ? Colors.white12
-                                : const Color(0xFFE5E7EB)),
-                        width: ctrl.selectedCategory == cat ? 2 : 1,
+                                : const Color(0xFFE2E8F0)),
+                        width: ctrl.selectedCategory == cat ? 2.2 : 1,
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withAlpha(
+                            ctrl.selectedCategory == cat
+                                ? (ctrl.isDark ? 65 : 18)
+                                : (ctrl.isDark ? 35 : 8),
+                          ),
+                          blurRadius: ctrl.selectedCategory == cat ? 12 : 6,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
                     child: Row(
                       children: [
-                        Icon(
-                          cat.icon,
-                          size: 28,
-                          color: ctrl.isDark
-                              ? AppTheme.primaryYellow
-                              : AppTheme.charcoal,
+                        VehicleArt3D(
+                          category: cat,
+                          width: 68,
+                          height: 46,
+                          podium: true,
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -1187,7 +1215,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                               Text(
                                 cat.displayName,
                                 style: const TextStyle(
-                                    fontWeight: FontWeight.w800, fontSize: 15),
+                                    fontWeight: FontWeight.w900, fontSize: 15),
                               ),
                               Text(
                                 () {
@@ -1210,7 +1238,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                               ? '--'
                               : '₹${ctrl.estimateFareFor(cat)}',
                           style: const TextStyle(
-                              fontWeight: FontWeight.w900, fontSize: 17),
+                              fontWeight: FontWeight.w900, fontSize: 18),
                         ),
                       ],
                     ),
@@ -1395,13 +1423,14 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     contentPadding: EdgeInsets.zero,
                     leading: CircleAvatar(
                       radius: 26,
-                      backgroundColor: AppTheme.primaryYellow,
+                      backgroundColor: const Color(0xFFF8FAFC),
                       backgroundImage: ride
                               .assignedCaptain!.profilePhotoUrl.isNotEmpty
                           ? NetworkImage(ride.assignedCaptain!.profilePhotoUrl)
                           : null,
                       child: ride.assignedCaptain!.profilePhotoUrl.isEmpty
-                          ? Icon(ride.category.icon, color: AppTheme.charcoal)
+                          ? VehicleArt3D(
+                              category: ride.category, width: 34, height: 24)
                           : null,
                     ),
                     title: Text(
@@ -1525,12 +1554,14 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: CircleAvatar(
-                backgroundColor: AppTheme.primaryYellow,
+                radius: 24,
+                backgroundColor: const Color(0xFFF8FAFC),
                 backgroundImage: ride.assignedCaptain!.profilePhotoUrl.isNotEmpty
                     ? NetworkImage(ride.assignedCaptain!.profilePhotoUrl)
                     : null,
                 child: ride.assignedCaptain!.profilePhotoUrl.isEmpty
-                    ? Icon(ride.category.icon, color: AppTheme.charcoal)
+                    ? VehicleArt3D(
+                        category: ride.category, width: 34, height: 24)
                     : null,
               ),
               title: Text(

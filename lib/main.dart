@@ -11,6 +11,7 @@ import 'screens/profile_setup_screen.dart';
 import 'screens/services_pass_screen.dart';
 import 'screens/wallet_screen.dart';
 import 'state/passenger_controller.dart';
+import 'widgets/vehicle_art.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -91,37 +92,27 @@ class _PassengerGateState extends State<_PassengerGate> {
       appBar: AppBar(
         title: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: AppTheme.primaryYellow,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Icon(Icons.electric_rickshaw,
-                  color: AppTheme.charcoal, size: 18),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              AppStrings.get(lang, 'appTitle'),
-              style: const TextStyle(fontWeight: FontWeight.w900),
+            GoTurantOvalBadge(
+              label: AppStrings.get(lang, 'appTitle'),
+              fontSize: 16,
             ),
           ],
         ),
         actions: [
           IconButton(
             onPressed: ctrl.toggleTheme,
-            tooltip: ctrl.isDark ? 'White Mode' : 'Black-Gold Mode',
+            tooltip: ctrl.isDark ? 'White Mode' : 'Dark Mode',
             icon: Icon(
               ctrl.isDark ? Icons.wb_sunny_rounded : Icons.nightlight_round,
-              color: AppTheme.primaryYellow,
+              color: ctrl.isDark ? AppTheme.primaryYellow : AppTheme.charcoal,
             ),
           ),
           TextButton(
             onPressed: ctrl.toggleLanguage,
             child: Text(
               lang == AppLanguage.en ? 'EN | हिं' : 'हिं | EN',
-              style: const TextStyle(
-                color: AppTheme.primaryYellow,
+              style: TextStyle(
+                color: ctrl.isDark ? AppTheme.primaryYellow : AppTheme.accentBlue,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -215,25 +206,30 @@ class _BrandSplashScreen extends StatelessWidget {
                       Transform.scale(scale: scale, child: child),
                   child: Column(
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(28),
-                        child: Image.asset(
-                          'assets/images/app_icon.jpg',
-                          width: 112,
-                          height: 112,
-                          fit: BoxFit.cover,
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(30),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withAlpha(32),
+                              blurRadius: 24,
+                              offset: const Offset(0, 10),
+                            ),
+                          ],
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(30),
+                          child: Image.asset(
+                            'assets/images/app_icon.jpg',
+                            width: 118,
+                            height: 118,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 14),
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: 42,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: -1.2,
-                          color: Color(0xFF111111),
-                        ),
-                      ),
+                      const SizedBox(height: 16),
+                      const GoTurantOvalBadge(fontSize: 28),
+                      const SizedBox(height: 10),
                       Text(
                         subtitle.toUpperCase(),
                         style: const TextStyle(

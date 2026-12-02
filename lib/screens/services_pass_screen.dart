@@ -3,8 +3,9 @@ import 'package:provider/provider.dart';
 import '../core/theme/app_theme.dart';
 import '../models/passenger_models.dart';
 import '../state/passenger_controller.dart';
+import '../widgets/vehicle_art.dart';
 
-/// Rapido-style All Services & Power Pass screen.
+/// Rapido-style 3D All Services & Power Pass screen matching goturant_web.
 class ServicesPassScreen extends StatelessWidget {
   final VoidCallback onGoToRide;
 
@@ -19,78 +20,79 @@ class ServicesPassScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         const Text(
-          'All Services',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+          'Our Services',
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
         ),
-        const SizedBox(height: 12),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 1.35,
-          children: [
-            _ServiceTile(
-              title: 'Shared E-Rickshaw',
-              subtitle: 'Save 35% daily',
-              icon: Icons.electric_rickshaw,
-              color: AppTheme.ecoGreen,
-              onTap: () {
-                ctrl.selectCategory(VehicleCategory.eRickshaw);
-                ctrl.setSharedERickshaw(true);
-                onGoToRide();
-              },
-            ),
-            _ServiceTile(
-              title: 'Private E-Rickshaw',
-              subtitle: 'Full seat comfort',
-              icon: Icons.electric_rickshaw,
-              color: AppTheme.primaryYellowDark,
-              onTap: () {
-                ctrl.selectCategory(VehicleCategory.eRickshaw);
-                ctrl.setSharedERickshaw(false);
-                onGoToRide();
-              },
-            ),
-            _ServiceTile(
-              title: 'Auto Rickshaw',
-              subtitle: 'Fast doorstep pickup',
-              icon: Icons.local_taxi,
-              color: AppTheme.primaryYellowDark,
-              onTap: () {
-                ctrl.selectCategory(VehicleCategory.auto);
-                onGoToRide();
-              },
-            ),
-            _ServiceTile(
-              title: 'Bike Taxi',
-              subtitle: 'Beat city traffic',
-              icon: Icons.two_wheeler,
-              color: AppTheme.accentBlue,
-              onTap: () {
-                ctrl.selectCategory(VehicleCategory.bike);
-                onGoToRide();
-              },
-            ),
-            _ServiceTile(
-              title: 'Mini Cab',
-              subtitle: 'AC family ride',
-              icon: Icons.directions_car,
-              color: AppTheme.charcoal,
-              onTap: () {
-                ctrl.selectCategory(VehicleCategory.cab);
-                onGoToRide();
-              },
-            ),
-          ],
+        Container(
+          margin: const EdgeInsets.only(top: 4, bottom: 14),
+          width: 44,
+          height: 4,
+          decoration: BoxDecoration(
+            color: AppTheme.primaryYellow,
+            borderRadius: BorderRadius.circular(99),
+          ),
         ),
-        const SizedBox(height: 20),
+        _ServiceTile(
+          title: 'Shared E-Rickshaw',
+          subtitle: 'Save 35% on daily local rides',
+          category: VehicleCategory.eRickshaw,
+          badge: 'POPULAR',
+          onTap: () {
+            ctrl.selectCategory(VehicleCategory.eRickshaw);
+            ctrl.setSharedERickshaw(true);
+            onGoToRide();
+          },
+        ),
+        _ServiceTile(
+          title: 'Private E-Rickshaw',
+          subtitle: 'Full seat comfort for family & bags',
+          category: VehicleCategory.eRickshaw,
+          onTap: () {
+            ctrl.selectCategory(VehicleCategory.eRickshaw);
+            ctrl.setSharedERickshaw(false);
+            onGoToRide();
+          },
+        ),
+        _ServiceTile(
+          title: 'Auto Rickshaw',
+          subtitle: 'Everyday autos, made easy',
+          category: VehicleCategory.auto,
+          onTap: () {
+            ctrl.selectCategory(VehicleCategory.auto);
+            onGoToRide();
+          },
+        ),
+        _ServiceTile(
+          title: 'Bike-Taxi',
+          subtitle: 'Beat traffic, ride quicker',
+          category: VehicleCategory.bike,
+          onTap: () {
+            ctrl.selectCategory(VehicleCategory.bike);
+            onGoToRide();
+          },
+        ),
+        _ServiceTile(
+          title: 'Mini Cab',
+          subtitle: 'Comfort AC cab for every journey',
+          category: VehicleCategory.cab,
+          onTap: () {
+            ctrl.selectCategory(VehicleCategory.cab);
+            onGoToRide();
+          },
+        ),
+        const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: AppTheme.charcoal,
-            borderRadius: BorderRadius.circular(18),
+            color: AppTheme.accentBlue,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.accentBlue.withAlpha(60),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,47 +160,89 @@ class ServicesPassScreen extends StatelessWidget {
 class _ServiceTile extends StatelessWidget {
   final String title;
   final String subtitle;
-  final IconData icon;
-  final Color color;
+  final VehicleCategory category;
+  final String? badge;
   final VoidCallback onTap;
 
   const _ServiceTile({
     required this.title,
     required this.subtitle,
-    required this.icon,
-    required this.color,
+    required this.category,
+    this.badge,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return InkWell(
+    return GestureDetector(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         decoration: BoxDecoration(
-          color: isDark ? AppTheme.darkCard : Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          color: isDark ? AppTheme.darkCard : const Color(0xFFF8FAFC),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isDark
-                ? AppTheme.primaryYellow.withAlpha(75)
-                : const Color(0xFFE5E7EB),
+                ? AppTheme.primaryYellow.withAlpha(70)
+                : const Color(0xFFE2E8F0),
           ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withAlpha(isDark ? 55 : 10),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Row(
           children: [
-            Icon(icon, color: color, size: 32),
-            const SizedBox(height: 8),
-            Text(title,
-                style:
-                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
-            Text(subtitle,
-                style:
-                    const TextStyle(fontSize: 11, color: AppTheme.mutedText)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w900, fontSize: 17),
+                        ),
+                      ),
+                      if (badge != null) ...[
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: AppTheme.ecoGreen.withAlpha(30),
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Text(
+                            badge!,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w900,
+                              color: AppTheme.ecoGreen,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                        fontSize: 13, color: AppTheme.mutedText),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            VehicleArt3D(category: category, width: 88, height: 60),
           ],
         ),
       ),

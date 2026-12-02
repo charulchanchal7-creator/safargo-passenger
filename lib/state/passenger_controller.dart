@@ -39,7 +39,7 @@ class PassengerController extends ChangeNotifier {
   String _supabaseAnonKey = AppConfig.supabaseAnonKey;
 
   AppLanguage _language = AppLanguage.en;
-  bool _isDark = true;
+  bool _isDark = false;
   PassengerProfile? _profile;
   String _pendingPhone = '';
   String _otpChannel = 'whatsapp';
@@ -169,7 +169,7 @@ class PassengerController extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       final savedLang = prefs.getString('lang');
       if (savedLang == 'hi') _language = AppLanguage.hi;
-      _isDark = prefs.getBool('pass_dark') ?? true;
+      _isDark = prefs.getBool('pass_dark') ?? false;
 
       _loadSavedPlacesFromPrefs(prefs);
 

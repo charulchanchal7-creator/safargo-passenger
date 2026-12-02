@@ -4,6 +4,7 @@ import '../core/config/app_config.dart';
 import '../core/localization/app_strings.dart';
 import '../core/theme/app_theme.dart';
 import '../state/passenger_controller.dart';
+import '../widgets/vehicle_art.dart';
 
 class LoginOtpScreen extends StatefulWidget {
   const LoginOtpScreen({super.key});
@@ -126,7 +127,7 @@ class _LoginOtpScreenState extends State<LoginOtpScreen> {
     final lang = ctrl.language;
 
     return Scaffold(
-      backgroundColor: AppTheme.charcoal,
+      backgroundColor: ctrl.isDark ? AppTheme.darkBg : Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -135,62 +136,78 @@ class _LoginOtpScreenState extends State<LoginOtpScreen> {
             children: [
               Row(
                 children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: AppTheme.primaryYellow,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Row(
-                      children: [
-                        Icon(Icons.electric_rickshaw,
-                            size: 18, color: AppTheme.charcoal),
-                        SizedBox(width: 6),
-                        Text(
-                          'GoTurant',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w900,
-                            color: AppTheme.charcoal,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  const GoTurantOvalBadge(fontSize: 18),
                   const Spacer(),
                   if (!AppConfig.hasBuiltInBackend)
                     IconButton(
                       onPressed: _openBackendDialog,
-                      icon: const Icon(Icons.settings, color: Colors.white),
+                      icon: Icon(
+                        Icons.settings,
+                        color: ctrl.isDark ? Colors.white : AppTheme.charcoal,
+                      ),
                       tooltip: 'Backend Settings',
                     ),
+                  IconButton(
+                    onPressed: ctrl.toggleTheme,
+                    tooltip: ctrl.isDark ? 'White Mode' : 'Dark Mode',
+                    icon: Icon(
+                      ctrl.isDark ? Icons.wb_sunny_rounded : Icons.nightlight_round,
+                      color: ctrl.isDark ? AppTheme.primaryYellow : AppTheme.charcoal,
+                    ),
+                  ),
                   TextButton(
                     onPressed: ctrl.toggleLanguage,
                     child: Text(
                       lang == AppLanguage.en ? 'EN | हिं' : 'हिं | EN',
-                      style: const TextStyle(
-                        color: AppTheme.primaryYellow,
+                      style: TextStyle(
+                        color: ctrl.isDark ? AppTheme.primaryYellow : AppTheme.accentBlue,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 28),
-              Text(
-                AppStrings.get(lang, 'loginTitle'),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w900,
+              const SizedBox(height: 18),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withAlpha(ctrl.isDark ? 90 : 20),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: Image.asset(
+                    'assets/images/hero_trio.jpg',
+                    height: 155,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 18),
+              Text(
+                AppStrings.get(lang, 'loginTitle'),
+                style: TextStyle(
+                  color: ctrl.isDark ? Colors.white : AppTheme.charcoal,
+                  fontSize: 27,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.6,
+                ),
+              ),
+              const SizedBox(height: 4),
               Text(
                 AppStrings.get(lang, 'loginSub'),
-                style: const TextStyle(color: Colors.white70, fontSize: 14),
+                style: TextStyle(
+                  color: ctrl.isDark ? Colors.white70 : AppTheme.mutedText,
+                  fontSize: 14,
+                ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 18),
 
               if (!ctrl.isBackendConfigured)
                 Container(
@@ -205,17 +222,20 @@ class _LoginOtpScreenState extends State<LoginOtpScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Cloud Backend Not Connected',
                         style: TextStyle(
-                          color: AppTheme.primaryYellow,
+                          color: ctrl.isDark ? AppTheme.primaryYellow : AppTheme.charcoal,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         'Tap below to enter your Supabase Project URL & Anon Key.',
-                        style: TextStyle(color: Colors.white70, fontSize: 12),
+                        style: TextStyle(
+                          color: ctrl.isDark ? Colors.white70 : AppTheme.mutedText,
+                          fontSize: 12,
+                        ),
                       ),
                       const SizedBox(height: 8),
                       ElevatedButton(
@@ -229,11 +249,20 @@ class _LoginOtpScreenState extends State<LoginOtpScreen> {
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: ctrl.isDark ? AppTheme.darkCard : Colors.white,
-                  borderRadius: BorderRadius.circular(20),
+                  color: ctrl.isDark ? AppTheme.darkCard : const Color(0xFFF8FAFC),
+                  borderRadius: BorderRadius.circular(22),
                   border: Border.all(
-                    color: AppTheme.primaryYellow.withAlpha(ctrl.isDark ? 120 : 0),
+                    color: ctrl.isDark
+                        ? AppTheme.primaryYellow.withAlpha(110)
+                        : const Color(0xFFE2E8F0),
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withAlpha(ctrl.isDark ? 60 : 12),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

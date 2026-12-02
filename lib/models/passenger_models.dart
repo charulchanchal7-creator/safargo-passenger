@@ -43,6 +43,19 @@ extension VehicleCategoryDb on VehicleCategory {
     }
   }
 
+  String get svgAsset {
+    switch (this) {
+      case VehicleCategory.eRickshaw:
+        return 'assets/images/service_erickshaw.svg';
+      case VehicleCategory.auto:
+        return 'assets/images/service_auto.svg';
+      case VehicleCategory.bike:
+        return 'assets/images/service_bike.svg';
+      case VehicleCategory.cab:
+        return 'assets/images/service_cab.svg';
+    }
+  }
+
   static VehicleCategory fromDb(String raw) {
     switch (raw) {
       case 'e_rickshaw':
