@@ -36,7 +36,7 @@ class OsmService {
   OsmService._();
 
   static const Map<String, String> _headers = {
-    'User-Agent': 'GoTurantPassengerApp/2.0 (support@goturant.com)',
+    'User-Agent': 'GoTurantPassengerApp/2.0 (https://goturant.dpdns.org)',
   };
 
   static Future<List<OsmPlaceResult>> searchPlaces({

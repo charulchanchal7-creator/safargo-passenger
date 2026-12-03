@@ -42,13 +42,13 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Verified App Links for goturant.com auto-open -->
+            <!-- Verified App Links for goturant.dpdns.org auto-open -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="goturant.com" />
-                <data android:scheme="https" android:host="www.goturant.com" />
+                <data android:scheme="https" android:host="goturant.dpdns.org" />
+                <data android:scheme="https" android:host="www.goturant.dpdns.org" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

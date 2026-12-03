@@ -100,7 +100,7 @@ class ProfileHubScreen extends StatelessWidget {
           onTap: () {
             final code = p?.referralCode ?? 'GT50';
             final msg = Uri.encodeComponent(
-              'Join GoTurant for affordable E-Rickshaw, Auto, Bike & Cab rides! Use my referral code $code when signing up (₹${ctrl.referralBonusAmount} reward on completing ${ctrl.referralRequiredRides} rides)!\n\nBook Online / Download App: https://goturant.com/?ref=$code',
+              'Join GoTurant for affordable E-Rickshaw, Auto, Bike & Cab rides! Use my referral code $code when signing up (₹${ctrl.referralBonusAmount} reward on completing ${ctrl.referralRequiredRides} rides)!\n\nBook Online / Download App: https://goturant.dpdns.org/?ref=$code',
             );
             launchUrl(Uri.parse('https://wa.me/?text=$msg'),
                 mode: LaunchMode.externalApplication);
